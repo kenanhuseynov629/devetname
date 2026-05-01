@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dəvətnamə | İlahə</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #FAF9F6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.5s ease;
+        }
+
+        body.angry {
+            background-color: #FEE2E2;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-4px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(4px);
+            }
+        }
+
+        .card-animate {
+            animation: fadeInUp 1s ease-out forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .btn-hover {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .btn-hover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-shake:hover {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .btn-primary {
+            background-color: #2C2C2C;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid #2C2C2C;
+            color: #2C2C2C;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        .result-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #8B7355;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .question-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #4A4A4A;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="min-h-screen w-full flex items-center justify-center p-6 bg-[#FAF9F6]">
+        <div class="card-animate max-w-md w-full bg-white rounded-2xl p-10 sm:p-12"
+            style="box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);">
+            <!-- Header -->
+            <h1 class="text-center mb-8 text-3xl sm:text-4xl tracking-wide"
+                style="font-family: 'Playfair Display', serif; color: #2C2C2C; letter-spacing: 0.15em;">
+                Dəvətnamə
+            </h1>
+
+            <!-- Divider -->
+            <div class="flex justify-center mb-8">
+                <div class="w-16 h-px bg-gradient-to-r from-transparent via-amber-700 to-transparent"
+                    style="opacity: 0.4;"></div>
+            </div>
+
+            <!-- Step 1: Initial Buttons -->
+            <div id="step1" class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button id="acceptBtn"
+                    class="btn-hover px-8 py-3 rounded-full text-base sm:text-lg tracking-wider cursor-pointer btn-primary"
+                    style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.1em;">
+                    Qəbul edirəm
+                </button>
+                <button id="laterBtn"
+                    class="btn-hover btn-shake px-8 py-3 rounded-full text-base sm:text-lg tracking-wider cursor-pointer btn-secondary"
+                    style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.1em;">
+                    Daha sonra
+                </button>
+            </div>
+
+            <!-- Step 2: Question 1 -->
+            <div id="step2" class="hidden text-center">
+                <p class="question-text">
+                    Tədbirə gələcəksən?
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button id="q1Yes"
+                        class="btn-hover px-8 py-3 rounded-full text-base sm:text-lg tracking-wider cursor-pointer btn-primary"
+                        style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.1em;">
+                        Hə
+                    </button>
+                    <button id="q1No"
+                        class="btn-hover px-8 py-3 rounded-full text-base sm:text-lg tracking-wider cursor-pointer btn-secondary"
+                        style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.1em;">
+                        Yox
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Question 2 -->
+            <div id="step3" class="hidden text-center">
+                <p class="question-text">
+                    İngilis dilini bilirsən?
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button id="q2Yes"
+                        class="btn-hover px-8 py-3 rounded-full text-base sm:text-lg tracking-wider cursor-pointer btn-primary"
+                        style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.1em;">
+                        Hə
+                    </button>
+                    <button id="q2No"
+                        class="btn-hover px-8 py-3 rounded-full text-base sm:text-lg tracking-wider cursor-pointer btn-secondary"
+                        style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.1em;">
+                        Yox
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Question 3 -->
+            <div id="step4" class="hidden text-center">
+                <p class="question-text">
+                    Yaxşı bilirsən?
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button id="q3Yes"
+                        class="btn-hover px-8 py-3 rounded-full text-base sm:text-lg tracking-wider cursor-pointer btn-primary"
+                        style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.1em;">
+                        Hə
+                    </button>
+                    <button id="q3No"
+                        class="btn-hover px-8 py-3 rounded-full text-base sm:text-lg tracking-wider cursor-pointer btn-secondary"
+                        style="font-family: 'Cormorant Garamond', serif; letter-spacing: 0.1em;">
+                        Yox
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 5: Result -->
+            <div id="step5" class="hidden">
+                <p id="resultText" class="result-text"></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Helper function to make body angry (red)
+        function makeAngry() {
+            document.body.classList.add('angry');
+        }
+
+        // Step 1: Accept button -> Show Question 1
+        document.getElementById('acceptBtn').addEventListener('click', function () {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+            document.getElementById('step2').classList.add('fade-in');
+        });
+
+        // Later button - just a playful interaction
+        document.getElementById('laterBtn').addEventListener('click', function () {
+            console.log('Daha sonra deyildi');
+        });
+
+        // Question 1: Tədbirə gələcəksən? - Yes -> Question 2
+        document.getElementById('q1Yes').addEventListener('click', function () {
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step3').classList.remove('hidden');
+            document.getElementById('step3').classList.add('fade-in');
+        });
+
+        // Question 1: No -> Angry + Result
+        document.getElementById('q1No').addEventListener('click', function () {
+            makeAngry();
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('step5').classList.remove('hidden');
+            document.getElementById('resultText').textContent = 'düzəlmədində sən';
+            document.getElementById('step5').classList.add('fade-in');
+        });
+
+        // Question 2: İngilis dilini bilirsən? - Yes -> Question 3
+        document.getElementById('q2Yes').addEventListener('click', function () {
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step4').classList.remove('hidden');
+            document.getElementById('step4').classList.add('fade-in');
+        });
+
+        // Question 2: No -> Angry + Result
+        document.getElementById('q2No').addEventListener('click', function () {
+            makeAngry();
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step5').classList.remove('hidden');
+            document.getElementById('resultText').textContent = 'düzəlmədində sən';
+            document.getElementById('step5').classList.add('fade-in');
+        });
+
+        // Question 3: Yaxşı bilirsən? - Yes -> Result "Əla!"
+        document.getElementById('q3Yes').addEventListener('click', function () {
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('step5').classList.remove('hidden');
+            document.getElementById('resultText').textContent = 'Əla!';
+            document.getElementById('step5').classList.add('fade-in');
+        });
+
+        // Question 3: No -> Angry + Result "düzəlmədində sən"
+        document.getElementById('q3No').addEventListener('click', function () {
+            makeAngry();
+            document.getElementById('step4').classList.add('hidden');
+            document.getElementById('step5').classList.remove('hidden');
+            document.getElementById('resultText').textContent = 'düzəlmədində sən';
+            document.getElementById('step5').classList.add('fade-in');
+        });
+    </script>
+</body>
+
+</html>
